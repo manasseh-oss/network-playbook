@@ -1,0 +1,43 @@
+! Router 1 Configuration for Combined Scenario
+enable
+configure terminal
+
+! VLAN Interfaces
+interface fastEthernet 0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0
+ip nat inside
+exit
+
+interface fastEthernet 0/0.20
+encapsulation dot1Q 20
+ip address 192.168.20.1 255.255.255.0
+ip nat inside
+exit
+
+interface fastEthernet 0/0
+no ip address
+no shutdown
+exit
+
+! Outside interface
+interface serial 0/0
+ip address 203.0.113.1 255.255.255.252
+ip nat outside
+no shutdown
+exit
+
+! OSPF
+router ospf 1
+network 192.168.10.0 0.0.0.255 area 0
+network 192.168.20.0 0.0.0.255 area 0
+network 203.0.113.0 0.0.0.3 area 0
+exit
+
+! NAT
+ip nat inside source list 1 interface serial 0/0 overload
+access-list 1 permit 192.168.10.0 0.0.0.255
+access-list 1 permit 192.168.20.0 0.0.0.255
+
+end
+write memory

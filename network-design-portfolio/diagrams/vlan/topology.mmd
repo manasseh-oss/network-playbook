@@ -1,0 +1,10 @@
+graph TD
+    A[PC1 VLAN10] --> B[SW1]
+    C[PC2 VLAN10] --> B
+    D[PC3 VLAN20] --> B
+    E[PC4 VLAN20] --> B
+    B -->|Trunk| F[SW2]
+    G[PC5 VLAN10] --> F
+    H[PC6 VLAN10] --> F
+    I[PC7 VLAN20] --> F
+    J[PC8 VLAN20] --> F

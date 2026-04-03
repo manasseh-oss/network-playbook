@@ -1,0 +1,6 @@
+graph TD
+    A[PC VLAN10<br/>192.168.10.10] --> B[SW1]
+    C[PC VLAN20<br/>192.168.20.10] --> B
+    B -->|Trunk| D[Router<br/>Inter-VLAN<br/>NAT]
+    D -->|OSPF| E[External Router]
+    D --> F[Internet Server]

@@ -1,0 +1,26 @@
+! Router NAT Configuration
+enable
+configure terminal
+
+! Interfaces
+interface fastEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+ip nat inside
+no shutdown
+exit
+
+interface serial 0/0
+ip address 203.0.113.1 255.255.255.252
+ip nat outside
+no shutdown
+exit
+
+! NAT Configuration
+ip nat inside source list 1 interface serial 0/0 overload
+access-list 1 permit 192.168.1.0 0.0.0.255
+
+! Default route
+ip route 0.0.0.0 0.0.0.0 serial 0/0
+
+end
+write memory

@@ -1,0 +1,31 @@
+! Switch Configuration for Combined Scenario
+enable
+configure terminal
+
+! Create VLANs
+vlan 10
+name VLAN10
+exit
+vlan 20
+name VLAN20
+exit
+
+! Configure access ports
+interface fastEthernet 0/1
+switchport mode access
+switchport access vlan 10
+exit
+
+interface fastEthernet 0/2
+switchport mode access
+switchport access vlan 20
+exit
+
+! Trunk to Router
+interface fastEthernet 0/24
+switchport mode trunk
+switchport trunk allowed vlan all
+exit
+
+end
+write memory
